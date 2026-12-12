@@ -1,0 +1,40 @@
+const mongoose = require('./serverNaoRelacional.js');
+
+const EquipamentoSchema = new mongoose.Schema(
+  {
+    nome: {
+      type: String,
+      required: true
+    },
+    categoria: {
+      type: String,
+      required: true
+      // AUDIO, VIDEO, INFORMATICA
+    },
+    quantidade_disponivel: {
+      type: Number,
+      required: true,
+      min: 0
+    },
+    detalhes: {
+      type: mongoose.Schema.Types.Mixed
+    }
+  },
+  {
+    collection: 'equipamento',
+    timestamps: {
+      createdAt: 'criada_em',
+      updatedAt: 'atualizada_em'
+    }
+  }
+);
+
+// Índice de texto no campo nome
+EquipamentoSchema.index({ nome: 'text' });
+
+const Equipamento = mongoose.model(
+  'Equipamento',
+  EquipamentoSchema
+);
+
+module.exports = Equipamento;

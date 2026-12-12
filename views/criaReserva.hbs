@@ -1,0 +1,63 @@
+<h2>Realização de Reserva</h2>
+
+<p class="fw-bold">{{equipamento.nome}}</p>
+
+<p>
+  <strong>Categoria:</strong>
+  {{equipamento.categoria}}
+</p>
+
+<p>
+  <strong>Disponibilidade:</strong>
+  {{equipamento.quantidade_disponivel}}
+</p>
+
+<hr />
+
+{{#if disponivel}}
+  <form action="/reserva/criar/{{equipamento.id}}" method="POST">
+    <div class="mb-3">
+      <label for="espaco_id" class="form-label">Espaço</label>
+      <select class="form-select" id="espaco_id" name="espaco_id" required>
+        {{#each espacos}}
+          <option value="{{this.id}}">{{this.nome}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="data_uso" class="form-label">Data de uso</label>
+      <input class="form-control" type="date" id="data_uso" name="data_uso" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="periodo" class="form-label">Período</label>
+      <select class="form-select" id="periodo" name="periodo" required>
+        <option value="MANHA">Manhã</option>
+        <option value="TARDE">Tarde</option>
+        <option value="NOITE">Noite</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="quantidade" class="form-label">Quantidade</label>
+      <input class="form-control" type="number" id="quantidade" name="quantidade" min="1" max="{{equipamento.quantidade_disponivel}}" value="1" required>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-secondary" href="/equipamento/detalhes/{{equipamento.id}}">
+        <i class="bi bi-arrow-left"></i> Voltar
+      </a>
+      <button class="btn btn-success" type="submit">
+        <i class="bi bi-calendar-check"></i> Reservar
+      </button>
+    </div>
+  </form>
+{{else}}
+  <p>Equipamento indisponível para reserva.</p>
+
+  <a class="btn btn-secondary" href="/">
+    <i class="bi bi-arrow-left"></i>
+    Voltar
+  </a>
+{{/if}}
